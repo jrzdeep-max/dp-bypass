@@ -10,7 +10,6 @@ import com.dpbypass.module
 import com.dpbypass.prefs.Prefs
 
 object FingerprintBypassHook {
-    // Known fingerprint-related classes across Android versions
     private val TARGET_CLASSES = listOf(
         "com.android.systemui.biometrics.AuthBiometricFingerprintView",
         "com.android.systemui.biometrics.FingerprintDialogView",
@@ -19,14 +18,13 @@ object FingerprintBypassHook {
     )
     private const val CONFIRM_BUTTON_ID = "button_confirm"
 
-    fun hook(classLoader: ClassLoader, prefs: SharedPreferences) {
+    fun hook(classLoader: ClassLoader, prefs: SharedPreferences?) {
         var hookedCount = 0
 
         for (className in TARGET_CLASSES) {
             runCatching {
                 val cls = classLoader.loadClass(className)
 
-                // Try to hook onAuthenticationSucceeded (no-arg variant or with bool arg)
                 val method = cls.declaredMethods.firstOrNull { m ->
                     (m.name == "onAuthenticationSucceeded" || m.name.startsWith("onAuthenticationSucceeded\$")) &&
                         m.parameterCount == 0
@@ -37,11 +35,10 @@ object FingerprintBypassHook {
                 module.hook(method).intercept { chain ->
                     val result = chain.proceed()
 
-                    if (!prefs.getBoolean(Prefs.KEY_FINGERPRINT_BYPASS, Prefs.DEFAULT_FINGERPRINT_BYPASS)) {
+                    if (!(prefs?.getBoolean(Prefs.KEY_FINGERPRINT_BYPASS, Prefs.DEFAULT_FINGERPRINT_BYPASS) ?: Prefs.DEFAULT_FINGERPRINT_BYPASS)) {
                         return@intercept result
                     }
 
-                    // Try to find and click the confirm button in the view hierarchy
                     val view = chain.thisObject as? View ?: return@intercept result
                     tryAutoConfirm(view, prefs)
                     result
@@ -59,27 +56,20 @@ object FingerprintBypassHook {
         }
     }
 
-    private fun tryAutoConfirm(view: View, prefs: SharedPreferences) {
+    private fun tryAutoConfirm(view: View, prefs: SharedPreferences?) {
         runCatching {
             @android.annotation.SuppressLint("DiscouragedApi")
             val btnId = view.context.resources.getIdentifier(CONFIRM_BUTTON_ID, "id", view.context.packageName)
             if (btnId == 0) return
 
             val startMs = SystemClock.uptimeMillis()
-            val haptic = prefs.getBoolean(Prefs.KEY_HAPTIC_ENABLED, Prefs.DEFAULT_HAPTIC_ENABLED)
+            val haptic = prefs?.getBoolean(Prefs.KEY_HAPTIC_ENABLED, Prefs.DEFAULT_HAPTIC_ENABLED) ?: Prefs.DEFAULT_HAPTIC_ENABLED
 
             fun clickOrRetry() {
                 val btn = view.findViewById<Button?>(btnId)
                 if (btn != null && btn.isShown) {
                     btn.performClick()
-                    if (haptic) BiometricBypassHook.run {
-                        // reuse haptic via reflection-free inline
-                        runCatching {
-                            @Suppress("DEPRECATION")
-                            val vib = view.context.getSystemService("vibrator") as? android.os.Vibrator
-                            vib?.vibrate(android.os.VibrationEffect.createOneShot(50, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
-                        }
-                    }
+                    if (haptic) BiometricBypassHook.triggerHaptic(view)
                     val latency = SystemClock.uptimeMillis() - startMs
                     module.log(Log.INFO, TAG, "fingerprint confirmed latencyMs=$latency")
                     return

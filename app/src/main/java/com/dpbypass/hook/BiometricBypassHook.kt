@@ -33,7 +33,7 @@ object BiometricBypassHook {
     @Volatile
     private var confirmButtonId: Int = 0
 
-    fun hook(classLoader: ClassLoader, prefs: SharedPreferences) {
+    fun hook(classLoader: ClassLoader, prefs: SharedPreferences?) {
         val targetClass = TARGET_CLASSES.firstNotNullOfOrNull { name ->
             runCatching { classLoader.loadClass(name) }.getOrNull()
         } ?: throw ClassNotFoundException("AuthContainerView not found in $TARGET_CLASSES")
@@ -52,7 +52,7 @@ object BiometricBypassHook {
 
             val authView = chain.thisObject as? View ?: return@intercept null
 
-            if (!prefs.getBoolean(Prefs.KEY_BIOMETRIC_BYPASS, Prefs.DEFAULT_BIOMETRIC_BYPASS)) {
+            if (!(prefs?.getBoolean(Prefs.KEY_BIOMETRIC_BYPASS, Prefs.DEFAULT_BIOMETRIC_BYPASS) ?: Prefs.DEFAULT_BIOMETRIC_BYPASS)) {
                 return@intercept null
             }
 
@@ -65,8 +65,8 @@ object BiometricBypassHook {
 
             val buttonId = confirmButtonId
             val opPkg = readOpPackageName(authView)
-            val delayMs = prefs.getInt(Prefs.KEY_BYPASS_DELAY_MS, Prefs.DEFAULT_BYPASS_DELAY_MS).toLong()
-            val haptic = prefs.getBoolean(Prefs.KEY_HAPTIC_ENABLED, Prefs.DEFAULT_HAPTIC_ENABLED)
+            val delayMs = (prefs?.getInt(Prefs.KEY_BYPASS_DELAY_MS, Prefs.DEFAULT_BYPASS_DELAY_MS) ?: Prefs.DEFAULT_BYPASS_DELAY_MS).toLong()
+            val haptic = prefs?.getBoolean(Prefs.KEY_HAPTIC_ENABLED, Prefs.DEFAULT_HAPTIC_ENABLED) ?: Prefs.DEFAULT_HAPTIC_ENABLED
 
             if (buttonId == 0) {
                 module.log(Log.WARN, TAG, "confirm button id not found pkg=$opPkg")
@@ -143,7 +143,7 @@ object BiometricBypassHook {
         }
     }
 
-    private fun triggerHaptic(view: View) {
+    internal fun triggerHaptic(view: View) {
         runCatching {
             @Suppress("DEPRECATION")
             val vib = view.context.getSystemService("vibrator") as? Vibrator
