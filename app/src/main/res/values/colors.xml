@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base palette -->
+    <color name="dp_black">#0D0D0D</color>
+    <color name="dp_surface">#1A1A2E</color>
+    <color name="dp_card">#16213E</color>
+    <color name="dp_card_alt">#0F3460</color>
+    <color name="dp_divider">#252540</color>
+
+    <!-- Brand -->
+    <color name="dp_cyan">#00CFFF</color>
+    <color name="dp_cyan_dark">#0099BB</color>
+    <color name="dp_cyan_alpha20">#3300CFFF</color>
+    <color name="dp_purple">#9B59B6</color>
+
+    <!-- Text -->
+    <color name="dp_text_primary">#F0F0F0</color>
+    <color name="dp_text_secondary">#9090A0</color>
+
+    <!-- Status -->
+    <color name="dp_active">#00E676</color>
+    <color name="dp_active_bg">#0D2718</color>
+    <color name="dp_inactive">#FF5252</color>
+    <color name="dp_inactive_bg">#2A0D0D</color>
+
+    <!-- Misc -->
+    <color name="dp_white">#FFFFFF</color>
+    <color name="dp_black_full">#000000</color>
+</resources>

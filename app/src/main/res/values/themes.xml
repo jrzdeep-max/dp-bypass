@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DpBypass" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/dp_cyan</item>
+        <item name="colorPrimaryVariant">@color/dp_cyan_dark</item>
+        <item name="colorOnPrimary">@color/dp_black_full</item>
+        <item name="colorSecondary">@color/dp_purple</item>
+        <item name="colorOnSecondary">@color/dp_white</item>
+        <item name="android:colorBackground">@color/dp_black</item>
+        <item name="colorSurface">@color/dp_card</item>
+        <item name="colorOnSurface">@color/dp_text_primary</item>
+        <item name="colorOnBackground">@color/dp_text_primary</item>
+        <item name="android:windowBackground">@color/dp_black</item>
+        <item name="android:statusBarColor">@color/dp_black</item>
+        <item name="android:navigationBarColor">@color/dp_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- Card style -->
+        <item name="materialCardViewStyle">@style/Widget.DpBypass.Card</item>
+        <!-- Switch thumb/track -->
+        <item name="switchStyle">@style/Widget.DpBypass.Switch</item>
+    </style>
+
+    <style name="Widget.DpBypass.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/dp_card</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/dp_divider</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.DpBypass.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="colorControlActivated">@color/dp_cyan</item>
+    </style>
+
+    <style name="TextAppearance.DpBypass.SectionHeader" parent="TextAppearance.MaterialComponents.Overline">
+        <item name="android:textColor">@color/dp_cyan</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <style name="TextAppearance.DpBypass.ItemTitle" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">@color/dp_text_primary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.DpBypass.ItemDesc" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/dp_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dp Bypass adaptive icon foreground — 108×108dp canvas (safe zone 18–90).
+  Design: bold "Dp" letters in white with shatter/shard debris — matches DeepCHK brand aesthetic.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- ── DEBRIS SHARDS (scatter around text) ────────────────── -->
+    <!-- Left cluster -->
+    <path android:pathData="M 10,42 L 5,55 L 13,52 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.85"/>
+    <path android:pathData="M 7,32 L 3,38 L 10,36 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.7"/>
+    <path android:pathData="M 14,24 L 10,30 L 18,27 L 16,22 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.6"/>
+    <path android:pathData="M 5,65 L 2,72 L 9,69 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.5"/>
+    <path android:pathData="M 12,70 L 8,78 L 16,74 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.65"/>
+
+    <!-- Right cluster -->
+    <path android:pathData="M 98,38 L 103,46 L 95,50 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.85"/>
+    <path android:pathData="M 101,28 L 105,35 L 97,32 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.7"/>
+    <path android:pathData="M 96,22 L 102,18 L 103,25 L 97,27 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.6"/>
+    <path android:pathData="M 100,62 L 105,70 L 97,67 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.5"/>
+    <path android:pathData="M 97,74 L 103,80 L 95,77 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.6"/>
+
+    <!-- Top spray -->
+    <path android:pathData="M 36,10 L 32,16 L 40,13 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.65"/>
+    <path android:pathData="M 54,5 L 50,12 L 58,10 L 56,4 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.55"/>
+    <path android:pathData="M 72,8 L 68,15 L 76,12 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.65"/>
+    <path android:pathData="M 20,15 L 16,22 L 24,19 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.5"/>
+    <path android:pathData="M 88,12 L 84,20 L 92,17 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.5"/>
+
+    <!-- Spark lines (thin slivers) -->
+    <path android:pathData="M 8,48 L 16,44 L 15,46 L 7,50 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.5"/>
+    <path android:pathData="M 93,45 L 100,42 L 100,44 L 93,47 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.5"/>
+    <path android:pathData="M 25,8 L 28,16 L 26,16 L 23,8 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.4"/>
+    <path android:pathData="M 82,6 L 80,14 L 82,14 L 84,6 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.4"/>
+    <path android:pathData="M 50,4 L 52,10 L 54,10 L 52,4 Z" android:fillColor="#FFFFFF" android:fillAlpha="0.5"/>
+
+    <!-- ── "D" LETTER (bold, evenOdd hole) ───────────────────── -->
+    <!-- Positioned x=19–46, y=28–68 (height 40dp, in safe zone) -->
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M 19,28 L 19,68 L 30,68 Q 46,68 46,48 Q 46,28 30,28 Z
+                          M 27,37 L 27,59 Q 37,59 37,48 Q 37,37 27,37 Z"
+        android:fillColor="#FFFFFF"/>
+
+    <!-- ── "p" LETTER (lowercase bold, solid) ────────────────── -->
+    <!-- Positioned x=52–89, y=28–76 (bowl 28–66, descent to 76) -->
+    <path
+        android:pathData="M 52,28 L 52,76 L 60,76 L 60,66 Q 80,66 89,48 Q 89,28 68,28 Z"
+        android:fillColor="#FFFFFF"/>
+
+    <!-- Crack / dark split line through D -->
+    <path
+        android:pathData="M 25,30 L 32,50 L 28,68"
+        android:strokeColor="#000000"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:strokeAlpha="0.6"/>
+
+    <!-- Crack through p -->
+    <path
+        android:pathData="M 72,30 L 65,50 L 70,66"
+        android:strokeColor="#000000"
+        android:strokeWidth="1.0"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:strokeAlpha="0.5"/>
+
+    <!-- ── DIVIDER LINE ───────────────────────────────────────── -->
+    <path
+        android:pathData="M 20,80 L 88,80"
+        android:strokeColor="#444444"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"/>
+
+    <!-- ── "DeepCHK" — 7 small white blocks ─────────────────── -->
+    <!-- One block per letter, centered under divider, y=83–88 -->
+    <path
+        android:pathData="M 23,83 L 27,83 L 27,88 L 23,88 Z
+                          M 29,83 L 33,83 L 33,88 L 29,88 Z
+                          M 35,83 L 39,83 L 39,88 L 35,88 Z
+                          M 41,83 L 45,83 L 45,88 L 41,88 Z
+                          M 47,83 L 51,83 L 51,88 L 47,88 Z
+                          M 53,83 L 57,83 L 57,88 L 53,88 Z
+                          M 59,83 L 63,83 L 63,88 L 59,88 Z"
+        android:fillColor="#666666"/>
+
+</vector>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dp Bypass</string>
+    <string name="app_desc">System-wide biometric confirmation bypass for Android 10+</string>
+
+    <!-- Status -->
+    <string name="module_active">✓  Module Active — Xposed running</string>
+    <string name="module_inactive">✗  Module Inactive — Enable in LSPosed and apply to System UI</string>
+
+    <!-- Section headers -->
+    <string name="section_general">General</string>
+    <string name="section_biometric">Biometric</string>
+    <string name="section_advanced">Advanced</string>
+    <string name="section_about">About</string>
+
+    <!-- Toggles -->
+    <string name="toggle_enabled">Enable Dp Bypass</string>
+    <string name="toggle_enabled_desc">Master switch — disable stops all hooks without uninstalling</string>
+    <string name="toggle_biometric">Auto-confirm Biometric</string>
+    <string name="toggle_biometric_desc">Automatically click confirm after face unlock system-wide</string>
+    <string name="toggle_fingerprint">Fingerprint Bypass (Experimental)</string>
+    <string name="toggle_fingerprint_desc">Attempt to skip fingerprint confirmation — may not work on all ROMs</string>
+    <string name="toggle_haptic">Haptic Feedback</string>
+    <string name="toggle_haptic_desc">Vibrate briefly when a bypass is triggered</string>
+
+    <!-- Delay -->
+    <string name="label_delay">Bypass Delay</string>
+    <string name="label_delay_desc">Wait before auto-clicking confirm (useful if button appears late)</string>
+    <string name="label_delay_ms">%d ms</string>
+
+    <!-- Buttons -->
+    <string name="btn_restart_sysui">Restart System UI</string>
+    <string name="btn_restart_sysui_desc">Apply setting changes without a full reboot (requires root)</string>
+
+    <!-- Dialogs -->
+    <string name="restart_confirm_msg">System UI will restart. Your screen will flicker briefly. Continue?</string>
+    <string name="restart_sent">System UI restart command sent</string>
+    <string name="restart_failed">Failed — root access required</string>
+
+    <!-- About -->
+    <string name="about_version">Version %s</string>
+    <string name="about_desc">Xposed module that removes the biometric confirmation tap after face unlock — works system-wide including banking apps.\n\nApply the module to System UI in LSPosed, then restart System UI.</string>
+
+    <!-- Tile -->
+    <string name="tile_label">Dp Bypass</string>
+</resources>
