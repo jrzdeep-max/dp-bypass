@@ -1,7 +1,7 @@
 [versions]
 agp = "9.3.2"
 kotlin = "2.3.10"
-ktlint = "14.2.0"
+ktlint = "15.0.1"
 xposed = "101.0.1"
 
 [plugins]
